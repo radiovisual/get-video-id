@@ -8,7 +8,7 @@ import terser from '@rollup/plugin-terser';
 const fileUrl = new URL('package.json', import.meta.url);
 const pkg = JSON.parse(await readFile(fileUrl, 'utf8'));
 
-const minifiedExtension = file => file.replace(/.js/, '.min.js');
+const minifiedExtension = file => file.replace(/\.(c?js)$/, '.min.$1');
 
 /**
  * Used for generating external dependencies
